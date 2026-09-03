@@ -26,7 +26,7 @@ repeats as the budget allows.
 - **Good selection beats random by a wide margin.** Using COMET-QE, a
   reference-free quality metric, to choose sentences beat random selection and
   round-trip methods by up to 5 BLEU: 20k selected sentences on a 30k baseline
-  ([Zhang et al., 2022](https://arxiv.org/pdf/2210.15696)).
+  ([Chimoto & Bassett, 2022](https://arxiv.org/pdf/2210.15696)).
 - **Phrase-level selection saves effort** by asking for only the informative part
   of a sentence rather than the whole thing, which matters when annotators are few.
 - **The gains are largest under a tight annotation budget**, which is the case for
@@ -72,7 +72,7 @@ language before proposing any change to how real projects order their work.
 
 ## Sources
 
-- [Zhang et al., 2022: COMET-QE and Active Learning for Low-Resource Machine Translation](https://arxiv.org/pdf/2210.15696)
+- [Chimoto & Bassett, 2022: COMET-QE and Active Learning for Low-Resource Machine Translation](https://arxiv.org/pdf/2210.15696)
 - [Onception, 2023: Active Learning with Expert Advice for Real-World MT](https://direct.mit.edu/coli/article/49/2/325/114185/Onception-Active-Learning-with-Expert-Advice-for)
 - [Cost-Effective Training in Low-Resource Neural Machine Translation, 2022](https://arxiv.org/pdf/2201.05700)
 
@@ -100,7 +100,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
   on better-resourced languages than ours.
 - **The headline 5-BLEU win came from conditions we lack** (serious). It selected
   20k sentences from a clean 50k pool on a 30k baseline for languages the encoder
-  had seen ([Alabi et al., 2022](https://arxiv.org/abs/2210.15696)): a seen-language,
+  had seen ([Chimoto & Bassett, 2022](https://arxiv.org/abs/2210.15696)): a seen-language,
   large-clean-pool, from-scratch setup none of which holds for us.
 
 **Where this leaves it.** The structural mismatch is decisive: selection cannot
