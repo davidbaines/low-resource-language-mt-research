@@ -2,8 +2,8 @@
 
 ## The idea in one line
 
-Work below the word level — on characters, raw bytes, or randomised subword
-pieces — so the model handles rare words, rich morphology and unusual scripts that
+Work below the word level, on characters, raw bytes, or randomised subword
+pieces, so the model handles rare words, rich morphology and unusual scripts that
 a fixed subword vocabulary splits up badly.
 
 ## What it is
@@ -25,7 +25,7 @@ capacity on them. Three responses:
 
 Dropping to bytes or characters removes the vocabulary bottleneck: there is nothing
 to be out-of-vocabulary. The cost is longer sequences, so training and decoding are
-slower. Subword regularisation is the cheap middle ground — keep the subword model,
+slower. Subword regularisation is the cheap middle ground: keep the subword model,
 but vary the segmentation so it does not memorise one brittle split.
 
 ## What the literature shows
@@ -44,7 +44,7 @@ but vary the segmentation so it does not memorise one brittle split.
 
 ## How it fits our closed-text, ultra-low-resource case
 
-This is a strong fit for the harder targets — languages with rich morphology or a
+This is a strong fit for the harder targets: languages with rich morphology or a
 script NLLB's vocabulary handles poorly. The +9.85 chrF++ at 0.4k pairs is the kind
 of very-low-data result that matches our setting, where a single Gospel is a few
 thousand verses at most.
@@ -53,7 +53,7 @@ The catch is that going byte-level means leaving NLLB. ByT5 is a general
 text-to-text model, not a translation model, so we would give up NLLB's translation
 pretraining to get the vocabulary robustness. For a target NLLB already handles
 well, that is a bad trade. For a target whose script or morphology NLLB handles poorly, it
-may be worth it — and it is a clean experiment to run.
+may be worth it, and it is a clean experiment to run.
 
 The cheapest thing to try first is subword regularisation on our existing NLLB
 fine-tunes, which costs nothing and needs no new model.
@@ -63,7 +63,7 @@ fine-tunes, which costs nothing and needs no new model.
 Subword regularisation is a free complement worth turning on now. Byte- or
 character-level models are a possible replacement for the specific case of
 morphologically rich or awkward-script targets where NLLB's tokeniser is the
-bottleneck — worth testing head-to-head there, not as a general switch.
+bottleneck. Worth testing head-to-head there, not as a general switch.
 
 ## Risks and open questions
 
@@ -77,19 +77,19 @@ bottleneck — worth testing head-to-head there, not as a general switch.
 ## How it relates to what we have already tried
 
 Our from-scratch models used a single 32k vocabulary that struggled across 74
-languages and many scripts — a vocabulary bottleneck exactly of the kind byte-level
+languages and many scripts: a vocabulary bottleneck exactly of the kind byte-level
 modelling removes. If we revisit from-scratch or many-script pools, a byte-level
 backbone is the natural fix for that specific failure. It also pairs with script
 transfer, which attacks the same problem from the orthography side.
 
 ## Sources
 
-- [Xue et al., 2022 — ByT5: Towards a Token-Free Future with Pre-trained Byte-to-Byte Models](https://arxiv.org/abs/2105.13626)
-- [Edman et al., 2024 — Are Character-level Translations Worth the Wait? Comparing ByT5 and mT5](https://aclanthology.org/2024.tacl-1.22/)
+- [Xue et al., 2022: ByT5: Towards a Token-Free Future with Pre-trained Byte-to-Byte Models](https://arxiv.org/abs/2105.13626)
+- [Edman et al., 2024: Are Character-level Translations Worth the Wait? Comparing ByT5 and mT5](https://aclanthology.org/2024.tacl-1.22/)
 - [Character-level modelling for language and modality transfer, 2025](https://arxiv.org/pdf/2505.24561)
-- [Provilkov et al., 2020 — BPE-Dropout: Simple and Effective Subword Regularization](https://arxiv.org/abs/1910.13267)
+- [Provilkov et al., 2020: BPE-Dropout: Simple and Effective Subword Regularization](https://arxiv.org/abs/1910.13267)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -100,13 +100,13 @@ fine-tuned NLLB in our case. The main points, strongest first:
   pretraining, and the byte advantage comes from copying orthographically similar
   and rare words (Edman et al., TACL 2024). Our targets are ultra-low, often
   unseen, with novel orthography and a donor (often English) that shares little
-  surface form — so both ingredients behind the number are missing. NLLB's
+  surface form, so both ingredients behind the number are missing. NLLB's
   tokeniser was also purpose-built over 200 languages to avoid over-fragmenting, so
   the "subwords shatter low-resource text" premise is already softened.
 - **Byte-level needs data to induce morphology** (serious). Learning a novel
   language's morphology from the byte stream needs more text than a few hundred
   verses; at that scale byte models lose long-range coherence and invent plausible
-  but wrong words — the confabulation and capacity failures we have already hit
+  but wrong words: the confabulation and capacity failures we have already hit
   in-house.
 - **5–6× slower loses on our real criterion** (serious). Byte sequences are several
   times longer; ByT5 was roughly 4–5× slower to train and 5–6× slower to decode

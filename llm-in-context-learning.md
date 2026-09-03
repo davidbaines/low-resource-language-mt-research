@@ -2,8 +2,8 @@
 
 ## The idea in one line
 
-Give a large language model the material it needs inside the prompt — example
-translations, a dictionary, even a grammar — and ask it to translate, without
+Give a large language model the material it needs inside the prompt (example
+translations, a dictionary, even a grammar) and ask it to translate, without
 training a model of our own.
 
 ## What it is
@@ -16,8 +16,8 @@ verse pairs and then ask it to translate the next verse. The model never updates
 it learns the pattern from the examples in front of it.
 
 **Grammar-book / "one book" prompting.** We give the model a whole reference
-description of the language — grammar explanations, a dictionary, a few hundred
-parallel sentences — and ask it to translate from that alone. This is the setup in
+description of the language (grammar explanations, a dictionary, a few hundred
+parallel sentences) and ask it to translate from that alone. This is the setup in
 the MTOB benchmark (Machine Translation from One Book), which tests translation
 into and out of Kalamang, a language with fewer than 200 speakers and almost no
 web presence (Tanzer et al., 2024).
@@ -40,7 +40,7 @@ than a child soaking up a large corpus.
   Kalamang reference materials scored about 44.7 chrF (Kalamang to English) and
   45.8 chrF (English to Kalamang), against a human learner's 51.6 and 57.0 on the
   same materials ([Tanzer et al., 2024](https://arxiv.org/pdf/2309.16575)). For a
-  language with no real web presence, clearing the mid-40s is notable — it sits
+  language with no real web presence, clearing the mid-40s is notable. It sits
   above the ~40 chrF line where output starts being useful, though note their chrF
   is not exactly our chrF3.
 - **But most of that gain came from the parallel data, not the grammar.** A
@@ -71,7 +71,7 @@ Two things make our case better than MTOB's, not worse:
 
 - We are not limited to one book of grammar. We have the same verse in hundreds of
   languages, already aligned, plus whatever the target language already has (a
-  Gospel, some epistles). That is a large, clean, in-domain parallel set — exactly
+  Gospel, some epistles). That is a large, clean, in-domain parallel set: exactly
   the ingredient MTOB found was doing the real work.
 - The text is closed. The examples we retrieve for a given verse are drawn from the
   same book, in the same register, about the same content.
@@ -86,7 +86,7 @@ them in the prompt, and let a strong long-context model translate.
 For truly low-resource languages, the evidence says an off-the-shelf LLM does not
 yet beat a fine-tuned NLLB on its own. But MTOB shows the ceiling is higher than I
 had assumed, and our parallel data is richer than the MTOB setup. I would treat
-this as a serious contender for languages where NLLB fine-tuning does poorly —
+this as a serious contender for languages where NLLB fine-tuning does poorly:
 new or out-of-distribution targets, where the Goofa signal in our own work hints
 that the pretrained model has little to offer. It may also be the better tool when
 we have almost nothing and cannot yet fine-tune anything sensible.
@@ -116,13 +116,13 @@ our from-scratch models did.
 
 ## Sources
 
-- [Tanzer et al., 2024 — A Benchmark for Learning to Translate a New Language from One Grammar Book (MTOB)](https://arxiv.org/pdf/2309.16575)
-- [Aycock et al., 2024 — Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book?](https://arxiv.org/pdf/2409.19151)
-- [Cahyawijaya et al., 2024 — LLMs Are Few-Shot In-Context Low-Resource Language Learners](https://aclanthology.org/2024.naacl-long.24.pdf)
-- [Robinson et al., 2023 — ChatGPT MT: Competitive for High- but Not Low-Resource Languages](https://aclanthology.org/2023.acl-short.72/)
+- [Tanzer et al., 2024: A Benchmark for Learning to Translate a New Language from One Grammar Book (MTOB)](https://arxiv.org/pdf/2309.16575)
+- [Aycock et al., 2024: Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book?](https://arxiv.org/pdf/2409.19151)
+- [Cahyawijaya et al., 2024: LLMs Are Few-Shot In-Context Low-Resource Language Learners](https://aclanthology.org/2024.naacl-long.24.pdf)
+- [Robinson et al., 2023: ChatGPT MT: Competitive for High- but Not Low-Resource Languages](https://aclanthology.org/2023.acl-short.72/)
 - [MTOB project page and code](https://lukemelas.github.io/mtob/)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -132,7 +132,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
   The ~45 chrF result was investigated directly: almost all the gain comes from the
   book's parallel examples, not the grammar, and an encoder-decoder fine-tune
   matched the LLM-with-grammar-book (Aycock, Bawden et al., ICLR 2025). Our targets
-  have no reference grammar anyway, and the residual signal — parallel verses — is
+  have no reference grammar anyway, and the residual signal, parallel verses, is
   exactly what NLLB fine-tuning already consumes, verse by verse.
 - **In-context learning is documented to fail on unseen languages** (serious). The
   method is pitched for out-of-distribution targets, but few-shot prompting has no
@@ -145,7 +145,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
   for truly unseen languages there is no recall benefit and no prior signal.
 - **Confabulation is unacceptable here** (serious). Hallucination is systematically
   worse into low-resource languages, and Bible drafting is unforgiving about names,
-  numbers and theological terms — a fluent confabulation is worse than a rough but
+  numbers and theological terms. A fluent confabulation is worse than a rough but
   faithful draft.
 
 **Where this leaves it.** The pitched niche (unseen targets) is where the method is

@@ -2,8 +2,8 @@
 
 ## The idea in one line
 
-Put the source and target into the same script — by transliterating one into the
-other, or both into Latin — so related languages share more letters and the model
+Put the source and target into the same script, by transliterating one into the
+other or both into Latin, so related languages share more letters and the model
 can transfer between them.
 
 ## What it is
@@ -34,9 +34,9 @@ pre-processing step that regularises variable spelling first.
 - **Transliteration into a shared script improves cross-script transfer** for
   low-resource languages, by raising lexical overlap with a related high-resource
   language ([TransliCo, 2024](https://arxiv.org/pdf/2401.06620)).
-- **Romanisation unlocks more of a model's multilingual ability** for languages in
+- **Romanisation draws out more of a model's multilingual ability** for languages in
   non-Latin scripts ([RomanSetu, 2024](https://arxiv.org/html/2401.14280v1)).
-- **A shared vocabulary is much of the benefit** — studies of transliteration
+- **A shared vocabulary is much of the benefit.** Studies of transliteration
   methods find the gain comes largely from the extra overlap it creates
   ([Sharing a Vocabulary, 2025](https://arxiv.org/pdf/2510.10827)).
 - **Reversible schemes avoid information loss** so nothing is thrown away in the
@@ -46,8 +46,8 @@ pre-processing step that regularises variable spelling first.
 
 This is an enabler for related-language transfer rather than a method on its own.
 When the best-aligned source for a target is a close relative in a different script,
-transliterating it into the target's script lets it join the transfer — or the
-same-script pool — instead of being held apart by the writing system.
+transliterating it into the target's script lets it join the transfer, or the
+same-script pool, instead of being held apart by the writing system.
 
 - For a target whose closest relatives use other scripts, script transfer turns
   them into usable sources.
@@ -81,19 +81,19 @@ cross-script cases family-transfer is aimed at.
 
 ## Sources
 
-- [TransliCo, 2024 — A Contrastive Learning Framework to Address the Script Barrier](https://arxiv.org/pdf/2401.06620)
-- [RomanSetu, 2024 — Unlocking Multilingual Capabilities of LLMs via Romanization](https://arxiv.org/html/2401.14280v1)
+- [TransliCo, 2024: A Contrastive Learning Framework to Address the Script Barrier](https://arxiv.org/pdf/2401.06620)
+- [RomanSetu, 2024: Unlocking Multilingual Capabilities of LLMs via Romanization](https://arxiv.org/html/2401.14280v1)
 - [Sharing a Vocabulary: A Study of Transliteration Methods, 2025](https://arxiv.org/pdf/2510.10827)
 - [Reversible Transliteration for Cross-Lingual Transfer, 2025](https://arxiv.org/pdf/2509.17493)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
 fine-tuned NLLB in our case. The main points, strongest first:
 
 - **It is a from-scratch shared-vocab technique, and that regime already loses**
-  (serious). The gain mechanism — shared-script pooling to raise subword overlap —
+  (serious). The gain mechanism, shared-script pooling to raise subword overlap,
   is what helps a from-scratch shared-vocabulary model, the regime we already
   measured losing to NLLB on 384/392 book-rows. The alternative, romanising the
   source as input to NLLB itself, feeds it out-of-distribution text with no matching
@@ -102,14 +102,14 @@ fine-tuned NLLB in our case. The main points, strongest first:
 - **Overlap-maximisation is the wrong objective for unseen targets** (serious). The
   closest controlled study (Amrhein and Sennrich, 2020) concludes it matters more to
   minimise information loss than to maximise subword sharing, and that romanisation
-  degrades unseen, unrelated languages — though it does help genuinely related
+  degrades unseen, unrelated languages, though it does help genuinely related
   unseen-script ones, so the mechanism is not universally wrong.
 - **Best-case magnitude is below the noise floor** (serious). Positive results for
   this manoeuvre are ~1–3 BLEU on richer, genuinely-close pairs; at a few-hundred-verse
   scale that sits inside chrF noise and comes nowhere near the systematic NLLB
   deficit we would need to overturn.
 - **We may already capture the benefit** (moderate). Our eflomal source selection is
-  script-independent, so a genuinely related donor ranks high regardless of script —
+  script-independent, so a genuinely related donor ranks high regardless of script,
   though alignment quality is not the same as subword sharing, which is the one hole
   this argument leaves open.
 

@@ -9,12 +9,12 @@ model new words and to force the right rendering of key terms at decoding time.
 
 Three related tools that work at the word level rather than the sentence level:
 
-- **Bilingual lexicon induction** — extract a dictionary between two languages from
+- **Bilingual lexicon induction**: extract a dictionary between two languages from
   aligned or comparable text, even without much parallel data.
-- **Dictionary-augmented training** — add word-level translations, or synthetic
+- **Dictionary-augmented training**: add word-level translations, or synthetic
   word-by-word sentences, to the training data so the model sees vocabulary it
   would otherwise miss.
-- **Lexically constrained decoding** — require the output to contain a chosen
+- **Lexically constrained decoding**: require the output to contain a chosen
   translation for a given source word or phrase (Hokamp and Liu, 2017; Post and
   Vilar, 2018).
 
@@ -58,8 +58,8 @@ enforce a term list that translators have already agreed.
 ## Could it beat, or complement, NLLB fine-tuning?
 
 This is a complement that targets adequacy and consistency rather than raw chrF3.
-It may not move the score much, but it addresses a real weakness in drafts — wrong
-or inconsistent key terms — that matters for whether translators can use the
+It may not move the score much, but it addresses a real weakness in drafts (wrong
+or inconsistent key terms) that matters for whether translators can use the
 output. Constrained decoding on an agreed term list is cheap to add on top of the
 NLLB fine-tune and worth trying early.
 
@@ -75,19 +75,19 @@ NLLB fine-tune and worth trying early.
 ## How it relates to what we have already tried
 
 We already rank sources by eflomal alignment, so the lexicon is a by-product we are
-not yet using. This also speaks to the interlingua finding that content — including
-names — was the hard part: a term list and constrained decoding attack that failure
+not yet using. This also speaks to the interlingua finding that content, including
+names, was the hard part: a term list and constrained decoding attack that failure
 directly, by pinning the words the model tends to get wrong.
 
 ## Sources
 
-- [Hokamp and Liu, 2017 — Lexically Constrained Decoding with Grid Beam Search](https://arxiv.org/abs/1704.07138)
-- [Post and Vilar, 2018 — Fast Lexically Constrained Decoding with Dynamic Beam Allocation](https://arxiv.org/abs/1804.06609)
-- [Duan et al., 2020 — Bilingual Dictionary Based NMT without Using Parallel Sentences](https://aclanthology.org/2020.acl-main.143.pdf)
-- [Nag et al., 2024 — A Morphologically-Aware Dictionary-based Data Augmentation Technique](https://arxiv.org/pdf/2402.01939)
+- [Hokamp and Liu, 2017: Lexically Constrained Decoding with Grid Beam Search](https://arxiv.org/abs/1704.07138)
+- [Post and Vilar, 2018: Fast Lexically Constrained Decoding with Dynamic Beam Allocation](https://arxiv.org/abs/1804.06609)
+- [Duan et al., 2020: Bilingual Dictionary Based NMT without Using Parallel Sentences](https://aclanthology.org/2020.acl-main.143.pdf)
+- [Nag et al., 2024: A Morphologically-Aware Dictionary-based Data Augmentation Technique](https://arxiv.org/pdf/2402.01939)
 - [Unsupervised Bilingual Lexicon Induction for Low-Resource Languages, 2024](https://arxiv.org/pdf/2412.16894)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -115,7 +115,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
 
 **Where this leaves it.** Two things survive: a training-time dictionary-augmentation
 branch that the decode-time objections do not reach, and cross-book key-term
-*consistency* — a real translation need, but off both of our win conditions since
+*consistency*: a real translation need, but off both of our win conditions since
 chrF3 does not measure it. It rates the case against as *undercuts-strongly* and
 suggests a move **from Tier 2 to Tier 3**. See the README for the consolidated
 re-ranking proposal.

@@ -12,10 +12,10 @@ Full fine-tuning updates every weight, which is expensive and, on a few hundred
 verses, prone to overfitting. Parameter-efficient fine-tuning (PEFT) freezes the
 pretrained model and trains only a small number of extra parameters:
 
-- **Adapters** — small modules inserted between the model's layers (Bapna and
+- **Adapters**: small modules inserted between the model's layers (Bapna and
   Firat, 2019).
-- **LoRA** — low-rank updates to the frozen weight matrices (Hu et al., 2021).
-- **Continued pretraining** — keep training the base model on new monolingual or
+- **LoRA**: low-rank updates to the frozen weight matrices (Hu et al., 2021).
+- **Continued pretraining**: keep training the base model on new monolingual or
   parallel text, sometimes with LoRA, to teach it a language it did not know.
 
 ## How it works
@@ -48,7 +48,7 @@ the ultra-low-resource case well because overfitting on a few hundred verses is
 exactly the problem adapters are built to avoid. Two uses stand out:
 
 - **Adapters or LoRA instead of full fine-tuning** when the target is one NLLB
-  already covers or a close relative — cheaper, and less likely to overfit.
+  already covers or a close relative: cheaper, and less likely to overfit.
 - **Continued pretraining with vocabulary extension** for a target NLLB does not
   cover at all, to add the language before we fine-tune.
 
@@ -63,7 +63,7 @@ extension is the standard route to add them.
 ## Risks and open questions
 
 - **Adapters alone may not add a genuinely new language.** Our own graft
-  experiment — a frozen multilingual decoder with a tag row and adapters — scored
+  experiment, a frozen multilingual decoder with a tag row and adapters, scored
   only 9.25 and produced code-switched output. A small module on a frozen model
   learned fluency but not a new language's content. The lesson is that adding an
   unseen language needs continued pretraining and vocabulary work, not just an
@@ -84,13 +84,13 @@ to specialise, rather than full fine-tuning throughout.
 
 ## Sources
 
-- [Bapna and Firat, 2019 — Simple, Scalable Adaptation for Neural Machine Translation](https://arxiv.org/abs/1909.08478)
-- [Hu et al., 2021 — LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
-- [Lin et al., 2024 — MaLA-500: Massive Language Adaptation of Large Language Models](https://arxiv.org/pdf/2401.13303)
-- [ChocoLlama, 2024 — Lessons Learned From Teaching Llamas Dutch](https://arxiv.org/pdf/2412.07633)
+- [Bapna and Firat, 2019: Simple, Scalable Adaptation for Neural Machine Translation](https://arxiv.org/abs/1909.08478)
+- [Hu et al., 2021: LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
+- [Lin et al., 2024: MaLA-500: Massive Language Adaptation of Large Language Models](https://arxiv.org/pdf/2401.13303)
+- [ChocoLlama, 2024: Lessons Learned From Teaching Llamas Dutch](https://arxiv.org/pdf/2412.07633)
 - [Unlocking Parameter-Efficient Fine-Tuning for Low-Resource Language Translation](https://openreview.net/pdf?id=SQGu-Uc-GE0)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -116,11 +116,11 @@ fine-tuned NLLB in our case. The main points, strongest first:
 - **LoRA generalises worse out of distribution, and drafting is out of
   distribution** (serious). LoRA can match full fine-tuning on held-out verses yet
   generalise worse off-distribution ([Shuttleworth et al., 2024](https://arxiv.org/abs/2410.21228)),
-  and drafting the next book — often a different genre — is exactly that extrapolation.
+  and drafting the next book, often a different genre, is exactly that extrapolation.
 
 **Where this leaves it.** The method is not broken, but its clearest real value is
-operational — one frozen base plus kilobyte adapters instead of a full 1.3B
-checkpoint per language across the fleet — which is a lower-cost-at-parity win, not
+operational (one frozen base plus kilobyte adapters instead of a full 1.3B
+checkpoint per language across the fleet), which is a lower-cost-at-parity win, not
 a beats-NLLB quality win. It rates the case against as *undercuts-partly* and
 suggests a move **from Tier 1 to Tier 2**. See the README for the consolidated
 re-ranking proposal.

@@ -47,7 +47,7 @@ the shared signal is pooled rather than diluted.
   ([Kocmi and Bojar, 2018](https://arxiv.org/pdf/2001.01622)).
 - **Grouping by family beats one big multilingual pool.** When unrelated languages
   share the same parameters, capacity runs short and quality drops. Language-family
-  adapters — a small module trained per family on top of a frozen model — recover
+  adapters, a small module trained per family on top of a frozen model, recover
   quality cheaply ([Chronopoulou et al., 2023](https://arxiv.org/pdf/2209.15236)).
 - **Typological similarity, not just genetic family, helps.** Choosing a
   high-resource helper by typological features improves low-resource pairs
@@ -99,18 +99,18 @@ both cheap to try on the system we already run.
 This is the method our family-transfer and same-script series are built on, so the
 survey mostly confirms the design. The two refinements worth pulling in are
 multi-stage fine-tuning (mix then specialise) and family adapters as a
-parameter-efficient alternative to full fine-tuning — both of which sit naturally
+parameter-efficient alternative to full fine-tuning. Both sit naturally
 on top of the NLLB baseline rather than competing with it.
 
 ## Sources
 
-- [Zoph et al., 2016 — Transfer Learning for Low-Resource Neural Machine Translation](https://aclanthology.org/D16-1163/)
-- [Kocmi and Bojar, 2018 — Trivial Transfer Learning for Low-Resource NMT](https://arxiv.org/pdf/2001.01622)
-- [Chronopoulou et al., 2023 — Language-Family Adapters for Low-Resource Multilingual NMT](https://arxiv.org/pdf/2209.15236)
-- [Ranathunga et al., 2023 — Neural Machine Translation for Low-Resource Languages: A Survey](https://arxiv.org/pdf/2106.15115)
-- [2025 — Cross-Linguistic Transfer from Typologically Similar High-Resource Languages](https://arxiv.org/pdf/2501.00045)
+- [Zoph et al., 2016: Transfer Learning for Low-Resource Neural Machine Translation](https://aclanthology.org/D16-1163/)
+- [Kocmi and Bojar, 2018: Trivial Transfer Learning for Low-Resource NMT](https://arxiv.org/pdf/2001.01622)
+- [Chronopoulou et al., 2023: Language-Family Adapters for Low-Resource Multilingual NMT](https://arxiv.org/pdf/2209.15236)
+- [Ranathunga et al., 2023: Neural Machine Translation for Low-Resource Languages: A Survey](https://arxiv.org/pdf/2106.15115)
+- [2025: Cross-Linguistic Transfer from Typologically Similar High-Resource Languages](https://arxiv.org/pdf/2501.00045)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for published critiques and failure
@@ -119,7 +119,7 @@ ultra-low-resource case. The main points, strongest first:
 
 - **The honest comparison is thinner than it looks** (serious). The lever is
   transfer from a related, higher-resource language, but in our world the related
-  language is usually itself Bible-only — the same size and the same narrow
+  language is usually itself Bible-only, the same size and the same narrow
   register as the target. And NLLB is already pretrained across the target's
   family, so much of the shared signal a related-donor stage would add is already
   in the weights. The real comparison is not transfer versus from-scratch (which
@@ -137,7 +137,7 @@ ultra-low-resource case. The main points, strongest first:
   our own "breadth hurt at fixed capacity" is the same result, and we cannot scale
   the model out of the trade-off.
 - **Donor bleed-through** (moderate). Related Bibles share script and vocabulary,
-  so transfer can import the donor's spelling of names and key terms — fluent
+  so transfer can import the donor's spelling of names and key terms: fluent
   output with wrong content, the failure our frozen-interlingua run already showed.
 
 **Where this leaves it.** The safe core survives, because "pick a well-aligned
@@ -145,6 +145,6 @@ related source and fine-tune NLLB" is essentially what we already do in producti
 What the pass undercuts is the superlative framing ("the strongest lever", "the
 most likely near-term win") and the novel add-ons (multi-stage, family grouping).
 It rates the case against as *undercuts-partly* and suggests the idea **stays in
-Tier 1** — though if the tier were meant to grade only the distinctive new
+Tier 1**, though if the tier were meant to grade only the distinctive new
 machinery, a soft move to Tier 2 would be fair. See the README for the
 consolidated re-ranking proposal.

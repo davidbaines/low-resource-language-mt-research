@@ -19,7 +19,7 @@ use a bridge language during training rather than at inference.
 The simplest version runs two models in a row: source to pivot, pivot to target.
 More useful for us is pivoting inside a multilingual model, where a related
 bridge language shapes a shared representation so the low-resource direction can
-borrow from it. The choice of pivot is the key decision — a pivot closely
+borrow from it. The choice of pivot is the key decision: a pivot closely
 related to the target transfers more.
 
 ## What the literature shows
@@ -45,8 +45,8 @@ translate directions it never saw directly by sharing a multilingual space.
 Explicit two-model pivoting on top of that mostly adds error propagation.
 
 Where it could still help us is when the target has one clearly closest relative
-that NLLB handles well. Drafting through that relative — rather than from English
-or a distant source — may carry more of the content. But this is close to what we
+that NLLB handles well. Drafting through that relative, rather than from English
+or a distant source, may carry more of the content. But this is close to what we
 already do when we pick the best-aligned source, and to the related-language
 transfer idea.
 
@@ -74,12 +74,12 @@ that. Pivoting is mainly interesting here as a baseline to compare fusion agains
 
 ## Sources
 
-- [Kim et al., 2019 — Pivot-based Transfer Learning for NMT between Non-English Languages](https://arxiv.org/abs/1909.09524)
-- [Assamese pivot study, 2026 — Zero-shot English-Assamese NMT via pivot-based cross-lingual embedding alignment](https://www.nature.com/articles/s41598-026-44209-w)
-- [Dabre et al., 2021 — Simultaneous Multi-Pivot NMT](https://arxiv.org/pdf/2104.07410)
-- [Ranathunga et al., 2023 — Neural Machine Translation for Low-Resource Languages: A Survey](https://arxiv.org/pdf/2106.15115)
+- [Kim et al., 2019: Pivot-based Transfer Learning for NMT between Non-English Languages](https://arxiv.org/abs/1909.09524)
+- [Assamese pivot study, 2026: Zero-shot English-Assamese NMT via pivot-based cross-lingual embedding alignment](https://www.nature.com/articles/s41598-026-44209-w)
+- [Dabre et al., 2021: Simultaneous Multi-Pivot NMT](https://arxiv.org/pdf/2104.07410)
+- [Ranathunga et al., 2023: Neural Machine Translation for Low-Resource Languages: A Survey](https://arxiv.org/pdf/2106.15115)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -87,11 +87,11 @@ fine-tuned NLLB in our case. The main points, strongest first:
 
 - **It reshuffles the easy side and never touches the bottleneck** (fatal). A pivot
   pipeline is source → pivot → target, and the only hard step, pivot → target,
-  needs a model trained on target-side data — the same few-hundred-verse corpus a
+  needs a model trained on target-side data: the same few-hundred-verse corpus a
   direct NLLB fine-tune already uses. Pivoting buys nothing on the hard side and
   adds an extra error stage on top of the same weak decoder
-  ([Haddow et al., 2021](https://arxiv.org/abs/2109.00486)). The steelman —
-  bridging through a close relative rather than English — collapses into the
+  ([Haddow et al., 2021](https://arxiv.org/abs/2109.00486)). The steelman,
+  bridging through a close relative rather than English, collapses into the
   alignment-based source selection we already do, minus a hop.
 - **NLLB already bridges implicitly** (serious). Our production model routes
   hundreds of languages through shared representations; its zero-shot directions
@@ -99,7 +99,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
   Wrapping an external two-model pivot around it re-adds the cascade NLLB was built
   to avoid.
 - **Cascade errors hit proper nouns worst** (serious). Chained models compound
-  errors, and the tokens that survive worst are rare content tokens — the names and
+  errors, and the tokens that survive worst are rare content tokens: the names and
   places Bible drafts most need, and which chrF penalises.
 
 **Where this leaves it.** The method keeps value only as the comparison baseline the

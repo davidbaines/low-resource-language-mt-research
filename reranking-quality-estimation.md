@@ -14,7 +14,7 @@ candidates and picks a better one after the fact:
 - **Quality-estimation (QE) reranking** scores each candidate with a reference-free
   metric (such as COMET-Kiwi) and keeps the highest.
 - **Minimum Bayes risk (MBR) decoding** picks the candidate that most agrees with
-  the others under a similarity metric — a consensus choice rather than the most
+  the others under a similarity metric, a consensus choice rather than the most
   probable one.
 
 ## How it works
@@ -34,7 +34,7 @@ weak, which points human checking at the shaky drafts.
 - **The strongest systems already rely on this.** The top WMT24 system sampled 100
   candidates per input from a large model and reranked them
   ([Calibrating Translation Decoding with QE, 2025](https://arxiv.org/pdf/2504.19044)).
-- **MBR and QE reranking are close** — neither is a clear winner over the other, and
+- **MBR and QE reranking are close.** Neither is a clear winner over the other, and
   both add cost at inference.
 
 ## How it fits our closed-text, ultra-low-resource case
@@ -69,17 +69,17 @@ elsewhere. Worth adding once a base model is in place.
 
 This is a natural partner to multi-source fusion: fusion combines sources during
 training, while reranking lets us draft from each source and pick the best at
-inference — cheaper, and easy to compare against fusion head-to-head. The confidence
+inference. That is cheaper, and easy to compare against fusion head-to-head. The confidence
 scores also feed the active-learning loop for deciding what to check.
 
 ## Sources
 
-- [Fernandes et al., 2022 — Quality-Aware Decoding for Neural Machine Translation](https://arxiv.org/abs/2205.00978)
-- [Freitag et al., 2022 — Minimum Bayes Risk Decoding with Neural Metrics of Translation Quality](https://arxiv.org/abs/2111.09388)
+- [Fernandes et al., 2022: Quality-Aware Decoding for Neural Machine Translation](https://arxiv.org/abs/2205.00978)
+- [Freitag et al., 2022: Minimum Bayes Risk Decoding with Neural Metrics of Translation Quality](https://arxiv.org/abs/2111.09388)
 - [Calibrating Translation Decoding with Quality Estimation on LLMs, 2025](https://arxiv.org/pdf/2504.19044)
 - [MBR and QE Finetuning: Distillation of the Best and Most Expensive Decoding Methods, 2023](https://arxiv.org/pdf/2309.10966)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -96,16 +96,16 @@ fine-tuned NLLB in our case. The main points, strongest first:
   kin) is documented as unreliable for uncovered languages, and our targets are
   often unseen; a chrF-family utility then inflates same-family scores and can nudge
   a number across the 40 bar without a real quality change
-  ([Kovacs et al., 2024](https://arxiv.org/abs/2411.03524)) — a false win that human
+  ([Kovacs et al., 2024](https://arxiv.org/abs/2411.03524)), a false win that human
   revisers would reverse.
 - **Reranking only reorders existing candidates** (serious). It cannot supply the
   correct name or number if every candidate got it wrong, and a weak model's
   candidates differ mostly by punctuation. It can even prefer a fluent hallucination
-  the metric likes ([Müller and Sennrich, 2021](https://arxiv.org/abs/2105.08504)) —
+  the metric likes ([Müller and Sennrich, 2021](https://arxiv.org/abs/2105.08504)):
   our documented content-error failure.
 
 **Where this leaves it.** The method delivers a genuine small, safe lift and
-composes with multi-source drafting, so it is not worthless — but as a route to
+composes with multi-source drafting, so it is not worthless, but as a route to
 beating NLLB it is mispositioned. It rates the case against as *undercuts-partly*
 and suggests a move **from Tier 2 to Tier 3**. See the README for the consolidated
 re-ranking proposal.

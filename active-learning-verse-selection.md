@@ -25,7 +25,7 @@ repeats as the budget allows.
 
 - **Good selection beats random by a wide margin.** Using COMET-QE, a
   reference-free quality metric, to choose sentences beat random selection and
-  round-trip methods by up to 5 BLEU — 20k selected sentences on a 30k baseline
+  round-trip methods by up to 5 BLEU: 20k selected sentences on a 30k baseline
   ([Zhang et al., 2022](https://arxiv.org/pdf/2210.15696)).
 - **Phrase-level selection saves effort** by asking for only the informative part
   of a sentence rather than the whole thing, which matters when annotators are few.
@@ -66,17 +66,17 @@ simulation on languages where we already hold the whole Bible.
 ## How it relates to what we have already tried
 
 We have not used active learning in the series so far. It sits alongside the
-validation-set policy we agreed — both are about spending a fixed amount of held-out
+validation-set policy we agreed: both are about spending a fixed amount of held-out
 or human-labelled data well. It is worth a simulation study on a fully-translated
 language before proposing any change to how real projects order their work.
 
 ## Sources
 
-- [Zhang et al., 2022 — COMET-QE and Active Learning for Low-Resource Machine Translation](https://arxiv.org/pdf/2210.15696)
-- [Onception, 2023 — Active Learning with Expert Advice for Real-World MT](https://direct.mit.edu/coli/article/49/2/325/114185/Onception-Active-Learning-with-Expert-Advice-for)
+- [Zhang et al., 2022: COMET-QE and Active Learning for Low-Resource Machine Translation](https://arxiv.org/pdf/2210.15696)
+- [Onception, 2023: Active Learning with Expert Advice for Real-World MT](https://direct.mit.edu/coli/article/49/2/325/114185/Onception-Active-Learning-with-Expert-Advice-for)
 - [Cost-Effective Training in Low-Resource Neural Machine Translation, 2022](https://arxiv.org/pdf/2201.05700)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -100,7 +100,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
   on better-resourced languages than ours.
 - **The headline 5-BLEU win came from conditions we lack** (serious). It selected
   20k sentences from a clean 50k pool on a 30k baseline for languages the encoder
-  had seen ([Alabi et al., 2022](https://arxiv.org/abs/2210.15696)) — a seen-language,
+  had seen ([Alabi et al., 2022](https://arxiv.org/abs/2210.15696)): a seen-language,
   large-clean-pool, from-scratch setup none of which holds for us.
 
 **Where this leaves it.** The structural mismatch is decisive: selection cannot

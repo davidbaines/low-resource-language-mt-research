@@ -9,7 +9,7 @@ instead of being mistranslated or dropped.
 ## What it is
 
 Proper nouns are a large, distinct problem in Bible translation. The text is full
-of names — people, places, peoples — that should be transliterated into the target
+of names (people, places, peoples) that should be transliterated into the target
 language's spelling and sound system, not translated, and they should be spelled the
 same way every time. Two mechanisms address this:
 
@@ -50,7 +50,7 @@ spelling between chapters, or is quietly replaced by a common noun, is exactly t
 kind of error a dedicated component can remove.
 
 Because the same names recur across the whole closed text, we can build a name list
-once — from the passages already translated and from the aligned source Bibles — and
+once (from the passages already translated and from the aligned source Bibles) and
 apply it consistently everywhere.
 
 ## Could it beat, or complement, NLLB fine-tuning?
@@ -72,18 +72,18 @@ name list is a special case of an agreed term list.
 ## How it relates to what we have already tried
 
 This speaks straight to the interlingua result, where the model produced fluent
-output with confabulated names — content, and names in particular, were the hard
+output with confabulated names. Content, and names in particular, were the hard
 part. A dedicated name-handling component attacks that failure directly, rather than
 hoping the main model learns to hold names it barely saw.
 
 ## Sources
 
 - [Improving NMT by Integrating Transliteration for Low-Resource English-Assamese, 2024](https://www.cambridge.org/core/journals/natural-language-processing/article/improving-neural-machine-translation-by-integrating-transliteration-for-lowresource-englishassamese-language/0AFEF3958FE1B807F4738A30885CC598)
-- [Gu et al., 2016 — Incorporating Copying Mechanism in Sequence-to-Sequence Learning (CopyNet)](https://arxiv.org/abs/1603.06393)
+- [Gu et al., 2016: Incorporating Copying Mechanism in Sequence-to-Sequence Learning (CopyNet)](https://arxiv.org/abs/1603.06393)
 - [Improving the Quality of NMT Through Proper Translation of Name Entities, 2023](https://arxiv.org/pdf/2305.07360)
 - [Improving Low-Resource Machine Transliteration Using 3-Way Transfer Learning](https://www.sciencedirect.com/science/article/abs/pii/S0885230821000863)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not beat
@@ -113,7 +113,7 @@ fine-tuned NLLB in our case. The main points, strongest first:
 
 **Where this leaves it.** One thing survives fairly: a zero-cost pass that enforces
 consistency of *already-attested* recurring names is a genuine aid to human
-post-editors. But it does not meet our "beat NLLB on chrF" bar — metric-invisible
+post-editors. But it does not meet our "beat NLLB on chrF" bar: metric-invisible
 at best, metric-negative at worst. It rates the case against as *undercuts-strongly*
 and suggests a move **from Tier 3 to Tier 4**. See the README for the consolidated
 re-ranking proposal.

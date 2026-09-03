@@ -3,7 +3,7 @@
 ## The idea in one line
 
 Use multilingual sentence embeddings to find and align parallel sentences
-automatically — to bring in any extra parallel data that exists, and to power
+automatically: to bring in any extra parallel data that exists, and to power
 verse-similarity lookups.
 
 ## What it is
@@ -72,17 +72,17 @@ while noting it may be needed as plumbing for the higher-ranked ideas.
 
 We already have aligned Bibles and rank sources by eflomal, so bitext mining is not
 needed for the data we have. Where it connects is as the retriever behind the
-retrieval-augmentation idea and as a similarity measure for choosing sources — a
+retrieval-augmentation idea and as a similarity measure for choosing sources: a
 supporting tool for other ideas rather than one to pursue for its own sake.
 
 ## Sources
 
-- [Heffernan et al., 2022 — Bitext Mining Using Distilled Sentence Representations (LASER3)](https://arxiv.org/pdf/2205.12654)
-- [Feng et al., 2022 — Language-agnostic BERT Sentence Embedding (LaBSE)](https://arxiv.org/abs/2007.01852)
+- [Heffernan et al., 2022: Bitext Mining Using Distilled Sentence Representations (LASER3)](https://arxiv.org/pdf/2205.12654)
+- [Feng et al., 2022: Language-agnostic BERT Sentence Embedding (LaBSE)](https://arxiv.org/abs/2007.01852)
 - [Bitext Mining for Low-Resource Languages via Contrastive Learning, 2022](https://arxiv.org/pdf/2208.11194)
 - [Enhancing Cross-lingual Sentence Embedding for Low-resource Languages with Word Alignment, 2024](https://arxiv.org/pdf/2404.02490)
 
-## Adversarial review — the case against
+## Adversarial review: the case against
 
 A later pass built the strongest case *against* this idea for our setting. It did
 not re-check the numbers above; it looked for reasons the method may not help in
@@ -90,7 +90,7 @@ our case. The main points, strongest first:
 
 - **The target-side retriever collapses on unseen languages** (fatal). Any gain has
   to come from a target-side operation, which needs a sentence encoder that
-  represents the target. For unseen languages that representation is near-random —
+  represents the target. For unseen languages that representation is near-random:
   reported zero-shot top-1 alignment was about 22% for LaBSE and 1.5% for LASER on
   unseen Luhya, versus 97% on seen Swahili (Chimoto and Bassett, 2022). Our targets
   are the unseen case.
@@ -101,7 +101,7 @@ our case. The main points, strongest first:
 - **Where a retrieval path works, it adds nothing NLLB lacks, and can import wrong
   names** (serious). Source-side retrieval on a seen language gives nothing new, and
   high-similarity cross-lingual hits are usually another translation with different
-  name spellings — reproducing our confabulated-names failure.
+  name spellings, reproducing our confabulated-names failure.
 
 **Where this leaves it.** Both claimed uses fail at the root for our setting. It
 rates the case against as *undercuts-strongly* and recommends the idea **stays in
